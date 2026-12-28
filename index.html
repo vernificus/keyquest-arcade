@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KeyQuest Arcade — A fun, kid-friendly typing adventure game for ages 5 to 13 featuring four retro-inspired game worlds.">
+  <title>KeyQuest Arcade | Kids Typing Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-world="voxel">
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" id="brand-home-btn" class="brand-btn" aria-label="KeyQuest Arcade Home">
+        <span class="brand-icon" aria-hidden="true">⌨️</span>
+        <span class="brand-text">
+          <span class="brand-title">KeyQuest Arcade</span>
+          <span class="brand-sub">Typing Adventures for Ages 5–13</span>
+        </span>
+      </button>
+
+      <nav class="header-actions" aria-label="Game controls">
+        <button type="button" id="btn-trophies" class="icon-pill">
+          <span aria-hidden="true">🏆</span>
+          <span>Trophies</span>
+          <span id="header-star-count" class="pill-badge">0 ★</span>
+        </button>
+        <button type="button" id="btn-how-to-play" class="icon-pill">
+          <span aria-hidden="true">❓</span>
+          <span>How to Play</span>
+        </button>
+        <button type="button" id="btn-sfx-toggle" class="icon-pill" aria-pressed="true" aria-label="Sound effects on">
+          <span aria-hidden="true" class="sfx-icon">🔊</span>
+          <span class="hide-sm">SFX</span>
+        </button>
+        <button type="button" id="btn-music-toggle" class="icon-pill" aria-pressed="true" aria-label="Background music on">
+          <span aria-hidden="true" class="music-icon">🎵</span>
+          <span class="hide-sm">Music</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main">
+    <!-- ==================== LOBBY VIEW ==================== -->
+    <section id="view-lobby" class="lobby-view" aria-labelledby="lobby-heading">
+      <div class="lobby-hero">
+        <div class="hero-copy">
+          <h1 id="lobby-heading" tabindex="-1">Choose Your Typing Adventure!</h1>
+          <p class="hero-subtitle">Pick your skill level and jump into one of four blocky, retro-inspired worlds to level up your typing powers.</p>
+        </div>
+
+        <div class="player-card">
+          <label for="player-name-input" class="player-label">Player Name</label>
+          <div class="player-input-row">
+            <input
+              id="player-name-input"
+              type="text"
+              maxlength="18"
+              placeholder="Super Typist"
+              autocomplete="nickname"
+              aria-describedby="player-stats-mini"
+            >
+          </div>
+          <p id="player-stats-mini" class="player-stats-mini">0 words typed • Best: 0 WPM</p>
+        </div>
+      </div>
+
+      <!-- Step 1: Age & Skill Tier -->
+      <div class="lobby-section">
+        <div class="section-header">
+          <span class="step-chip" aria-hidden="true">1</span>
+          <h2>Pick Your Skill Level</h2>
+        </div>
+
+        <div class="tier-grid" role="radiogroup" aria-label="Skill tier">
+          <button type="button" class="tier-card is-selected" data-tier="explorer" role="radio" aria-checked="true">
+            <div class="tier-top">
+              <span class="tier-emoji" aria-hidden="true">🌱</span>
+              <span class="tier-age">Ages 5–7</span>
+            </div>
+            <h3>Explorer</h3>
+            <p>Single letters &amp; short phonics words. No time stress, 5 hearts, and glowing finger guide!</p>
+            <ul class="tier-tags">
+              <li>Finger Guide ON</li>
+              <li>Gentle Pace</li>
+            </ul>
+          </button>
+
+          <button type="button" class="tier-card" data-tier="adventurer" role="radio" aria-checked="false">
+            <div class="tier-top">
+              <span class="tier-emoji" aria-hidden="true">⚔️</span>
+              <span class="tier-age">Ages 8–10</span>
+            </div>
+            <h3>Adventurer</h3>
+            <p>Full themed words, combo streaks, and fun waves. Build speed &amp; accuracy across every world!</p>
+            <ul class="tier-tags">
+              <li>Themed Words</li>
+              <li>Combo Multipliers</li>
+            </ul>
+          </button>
+
+          <button type="button" class="tier-card" data-tier="hero" role="radio" aria-checked="false">
+            <div class="tier-top">
+              <span class="tier-emoji" aria-hidden="true">👑</span>
+              <span class="tier-age">Ages 11–13</span>
+            </div>
+            <h3>Hero</h3>
+            <p>Action sentences, capitals, punctuation, boss battles, and live WPM speed challenges!</p>
+            <ul class="tier-tags">
+              <li>Sentences &amp; Shift</li>
+              <li>Boss Battles</li>
+            </ul>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Game World -->
+      <div class="lobby-section">
+        <div class="section-header">
+          <span class="step-chip" aria-hidden="true">2</span>
+          <h2>Pick Your Game World</h2>
+        </div>
+
+        <div class="world-grid">
+          <article class="world-card is-selected" data-world-card="voxel">
+            <button type="button" class="world-select-btn" data-world="voxel" aria-pressed="true">
+              <div class="world-preview-wrap">
+                <canvas class="world-preview-canvas" data-preview="voxel" width="320" height="140" aria-hidden="true"></canvas>
+                <span class="world-badge">Block Craft Style</span>
+                <span class="world-stars" data-world-stars="voxel">☆☆☆</span>
+              </div>
+              <div class="world-card-body">
+                <h3>Voxel Mine</h3>
+                <p>Swing your pickaxe to mine diamonds, build your fort, and knock back blocky critters!</p>
+                <div class="world-meta">
+                  <span data-world-best="voxel">Best: 0</span>
+                  <span class="play-hint">Play →</span>
+                </div>
+              </div>
+            </button>
+          </article>
+
+          <article class="world-card" data-world-card="hop">
+            <button type="button" class="world-select-btn" data-world="hop" aria-pressed="false">
+              <div class="world-preview-wrap">
+                <canvas class="world-preview-canvas" data-preview="hop" width="320" height="140" aria-hidden="true"></canvas>
+                <span class="world-badge">Retro Jumper Style</span>
+                <span class="world-stars" data-world-stars="hop">☆☆☆</span>
+              </div>
+              <div class="world-card-body">
+                <h3>Super Hop</h3>
+                <p>Dash over green hills, bonk mystery coin blocks, stomp shroom foes, and leap to the flag!</p>
+                <div class="world-meta">
+                  <span data-world-best="hop">Best: 0</span>
+                  <span class="play-hint">Play →</span>
+                </div>
+              </div>
+            </button>
+          </article>
+
+          <article class="world-card" data-world-card="quest">
+            <button type="button" class="world-select-btn" data-world="quest" aria-pressed="false">
+              <div class="world-preview-wrap">
+                <canvas class="world-preview-canvas" data-preview="quest" width="320" height="140" aria-hidden="true"></canvas>
+                <span class="world-badge">Fantasy Quest Style</span>
+                <span class="world-stars" data-world-stars="quest">☆☆☆</span>
+              </div>
+              <div class="world-card-body">
+                <h3>Pixel Quest</h3>
+                <p>Charge your hero blade, gather sparkling gems, and defeat the dungeon dragon boss!</p>
+                <div class="world-meta">
+                  <span data-world-best="quest">Best: 0</span>
+                  <span class="play-hint">Play →</span>
+                </div>
+              </div>
+            </button>
+          </article>
+
+          <article class="world-card" data-world-card="obby">
+            <button type="button" class="world-select-btn" data-world="obby" aria-pressed="false">
+              <div class="world-preview-wrap">
+                <canvas class="world-preview-canvas" data-preview="obby" width="320" height="140" aria-hidden="true"></canvas>
+                <span class="world-badge">Sky Obby Style</span>
+                <span class="world-stars" data-world-stars="obby">☆☆☆</span>
+              </div>
+              <div class="world-card-body">
+                <h3>Blox Obby</h3>
+                <p>Parkour across neon sky platforms, light up checkpoints, and race for the Winner's Crown!</p>
+                <div class="world-meta">
+                  <span data-world-best="obby">Best: 0</span>
+                  <span class="play-hint">Play →</span>
+                </div>
+              </div>
+            </button>
+          </article>
+        </div>
+      </div>
+
+      <div class="lobby-cta">
+        <button type="button" id="btn-start-game" class="primary-cta">
+          <span aria-hidden="true">🚀</span>
+          <span id="start-game-label">Start Voxel Mine (Explorer)</span>
+        </button>
+        <p class="cta-tip">Tip: You can also press <kbd>Enter</kbd> to jump right in, or click any world card twice!</p>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY VIEW ==================== -->
+    <section id="view-game" class="game-view" hidden aria-label="Active typing game">
+      <!-- Top HUD -->
+      <div class="game-hud">
+        <div class="hud-left">
+          <button type="button" id="btn-pause" class="hud-btn" aria-label="Pause game">
+            <span aria-hidden="true">⏸️</span>
+            <span>Pause</span>
+          </button>
+          <div class="hud-world-pill">
+            <span id="hud-world-name" class="hud-world-name">Voxel Mine</span>
+            <span id="hud-tier-badge" class="hud-tier-badge">Explorer</span>
+          </div>
+          <div class="hud-stage-pill" id="hud-stage-text">Wave 1 / 10</div>
+        </div>
+
+        <div class="hud-center">
+          <div class="hud-hearts" id="hud-hearts" aria-label="Hearts remaining"></div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-stat">
+            <span class="hud-stat-label">Score</span>
+            <strong id="hud-score" class="hud-stat-val">0</strong>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">Streak</span>
+            <strong id="hud-streak" class="hud-stat-val">0</strong>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">WPM</span>
+            <strong id="hud-wpm" class="hud-stat-val">0</strong>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">Acc</span>
+            <strong id="hud-accuracy" class="hud-stat-val">100%</strong>
+          </div>
+          <button type="button" id="btn-toggle-kb" class="hud-btn" aria-pressed="true" aria-label="Toggle on-screen keyboard guide">
+            <span aria-hidden="true">⌨️</span>
+            <span class="hide-md">Keys</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Animated Game Canvas Arena -->
+      <div class="arena-shell">
+        <canvas id="game-canvas" width="960" height="320" role="img" aria-label="Animated typing adventure arena"></canvas>
+        <div id="boss-banner" class="boss-banner" hidden>
+          <span aria-hidden="true">🔥</span>
+          <span id="boss-banner-text">BOSS BATTLE!</span>
+          <span aria-hidden="true">🔥</span>
+        </div>
+        <div id="combo-toast" class="combo-toast" aria-hidden="true"></div>
+      </div>
+
+      <!-- Typing Prompt Panel -->
+      <div class="prompt-panel" id="prompt-panel">
+        <div class="prompt-meta-row">
+          <span id="prompt-cue" class="prompt-cue">⛏️ Type to swing your pickaxe!</span>
+          <span id="finger-hint" class="finger-hint">Next key: <strong id="finger-hint-key">F</strong> — <span id="finger-hint-finger">Left Index Finger</span></span>
+        </div>
+
+        <div id="word-display" class="word-display" aria-label="Text to type"></div>
+
+        <div class="prompt-progress-track" aria-hidden="true">
+          <div id="stage-progress-fill" class="prompt-progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Visual QWERTY Keyboard + Finger Zone Guide -->
+      <section id="keyboard-section" class="keyboard-section" aria-label="Visual keyboard guide">
+        <div id="visual-keyboard" class="visual-keyboard"></div>
+        <div class="finger-legend" aria-label="Finger color guide">
+          <span class="legend-chip zone-lp">L Pinky</span>
+          <span class="legend-chip zone-lr">L Ring</span>
+          <span class="legend-chip zone-lm">L Middle</span>
+          <span class="legend-chip zone-li">L Index</span>
+          <span class="legend-chip zone-thumb">Thumbs (Space)</span>
+          <span class="legend-chip zone-ri">R Index</span>
+          <span class="legend-chip zone-rm">R Middle</span>
+          <span class="legend-chip zone-rr">R Ring</span>
+          <span class="legend-chip zone-rp">R Pinky</span>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>KeyQuest Arcade • Works 100% offline or on GitHub Pages • Progress saves safely on this device</p>
+  </footer>
+
+  <!-- ==================== MODAL: PAUSE ==================== -->
+  <dialog id="dialog-pause" class="arcade-dialog" closedby="any" aria-labelledby="pause-title">
+    <div class="dialog-content">
+      <h1 id="pause-title">Game Paused</h1>
+      <p class="dialog-sub">Take a breather! Your adventure is right where you left it.</p>
+      <div class="dialog-actions-stack">
+        <button type="button" id="btn-resume-game" class="primary-cta" autofocus>▶ Resume Adventure</button>
+        <button type="button" id="btn-restart-game" class="secondary-btn">🔄 Restart Stage</button>
+        <button type="button" id="btn-quit-lobby" class="ghost-btn">🗺️ Back to World Map</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL: ROUND RESULTS ==================== -->
+  <dialog id="dialog-result" class="arcade-dialog" aria-labelledby="result-title">
+    <div class="dialog-content result-content">
+      <div id="result-stars" class="result-stars" aria-label="Stars earned">★★★</div>
+      <h1 id="result-title">Stage Complete!</h1>
+      <p id="result-subtitle" class="dialog-sub">Awesome typing, Hero!</p>
+
+      <div class="result-stats-grid">
+        <div class="result-stat-box">
+          <span class="result-stat-label">Score</span>
+          <strong id="res-score">0</strong>
+        </div>
+        <div class="result-stat-box">
+          <span class="result-stat-label">Speed</span>
+          <strong id="res-wpm">0 WPM</strong>
+        </div>
+        <div class="result-stat-box">
+          <span class="result-stat-label">Accuracy</span>
+          <strong id="res-acc">100%</strong>
+        </div>
+        <div class="result-stat-box">
+          <span class="result-stat-label">Best Streak</span>
+          <strong id="res-streak">0</strong>
+        </div>
+      </div>
+
+      <div id="res-new-badges" class="new-badges-banner" hidden></div>
+
+      <div class="dialog-actions-row">
+        <button type="button" id="btn-play-again" class="primary-cta" autofocus>🔄 Play Again</button>
+        <button type="button" id="btn-next-world" class="secondary-btn">🌟 Next World</button>
+        <button type="button" id="btn-result-lobby" class="ghost-btn">🗺️ World Map</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL: TROPHY CABINET ==================== -->
+  <dialog id="dialog-trophies" class="arcade-dialog dialog-wide" closedby="any" aria-labelledby="trophies-title">
+    <div class="dialog-content">
+      <div class="dialog-header-row">
+        <h1 id="trophies-title">🏆 Trophy Cabinet</h1>
+        <form method="dialog">
+          <button type="submit" class="close-x-btn" aria-label="Close Trophy Cabinet" autofocus>✕</button>
+        </form>
+      </div>
+
+      <div id="trophy-summary" class="trophy-summary"></div>
+
+      <h2 class="dialog-section-title">World Progress</h2>
+      <div id="trophy-worlds-grid" class="trophy-worlds-grid"></div>
+
+      <h2 class="dialog-section-title">Badges Unlocked</h2>
+      <div id="trophy-badges-grid" class="trophy-badges-grid"></div>
+
+      <div class="dialog-footer-row">
+        <button type="button" id="btn-reset-progress" class="danger-link-btn">Reset Saved Progress</button>
+        <form method="dialog">
+          <button type="submit" class="secondary-btn">Done</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL: HOW TO PLAY ==================== -->
+  <dialog id="dialog-help" class="arcade-dialog dialog-wide" closedby="any" aria-labelledby="help-title">
+    <div class="dialog-content">
+      <div class="dialog-header-row">
+        <h1 id="help-title">⌨️ How to Play KeyQuest</h1>
+        <form method="dialog">
+          <button type="submit" class="close-x-btn" aria-label="Close How to Play" autofocus>✕</button>
+        </form>
+      </div>
+
+      <div class="help-grid">
+        <div class="help-card">
+          <h2>1. Rest on Home Row</h2>
+          <p>Place your left fingers on <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> and your right fingers on <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>;</kbd>. Feel the tiny bumps on <kbd>F</kbd> and <kbd>J</kbd>!</p>
+        </div>
+        <div class="help-card">
+          <h2>2. Follow the Colors</h2>
+          <p>The glowing key shows what to press next, and its color tells you which finger to use. In Explorer mode, wrong keys never take away hearts!</p>
+        </div>
+        <div class="help-card">
+          <h2>3. Build Streaks &amp; Beat Bosses</h2>
+          <p>Every correct letter powers up your hero! Complete words to mine ores, bonk coin blocks, slash dungeon foes, or leap across obby pads.</p>
+        </div>
+        <div class="help-card">
+          <h2>4. Shortcuts</h2>
+          <p>Press <kbd>Esc</kbd> anytime during a game to pause. Use the <strong>Keys</strong> button in the top bar to show or hide the visual keyboard.</p>
+        </div>
+      </div>
+
+      <div class="dialog-footer-row">
+        <span></span>
+        <form method="dialog">
+          <button type="submit" class="primary-cta">Got It, Let's Type!</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/words.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/keyboard.js"></script>
+  <script defer src="js/worlds.js"></script>
+  <script defer src="js/game.js"></script>
+</body>
+</html>
