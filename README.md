@@ -1,36 +1,24 @@
-# KeyQuest Arcade — Kids Typing Adventure (Ages 5–13)
+# KeyQuest Arcade — Brain-Science Typing & Reading Adventure (Ages 5–13)
 
-**KeyQuest Arcade** is a zero-build, kid-friendly browser typing game inspired by four beloved retro and blocky game styles. It runs **100% offline** by opening `index.html` directly on your device, and deploys straight to **GitHub Pages** with zero build steps.
+**Play Live:** https://vernificus.github.io/keyquest-arcade/
 
-## Game Worlds
+**KeyQuest Arcade** is a zero-build, zero-login, privacy-safe typing and literacy adventure game for kids ages 5–13. It runs **100% offline** by opening `index.html` directly on any device and works seamlessly on **GitHub Pages** and school Chromebooks.
 
-1. **Voxel Mine** *(Block Craft style)* — Swing your diamond pickaxe to mine sparkling ores, fend off hopping slimes, and defeat the Obsidian Golem.
-2. **Super Hop** *(Retro Jumper style)* — Dash across rolling green hills, bonk floating `?` blocks for coins, stomp shroom critters, and beat the Spiky Shell King.
-3. **Pixel Quest** *(Fantasy Quest style)* — Charge your glowing hero blade in an enchanted stone temple, collect emerald gems, and vanquish the Ember Dragon.
-4. **Blox Obby** *(Sky Obby style)* — Parkour across neon sky platforms, activate checkpoints, dodge the Laser Sky Titan, and claim the Winner's Crown.
+## Backed by Brain Science & the Science of Reading
 
-## 3 Skill Tiers for Ages 5–13
+- **Structured Literacy Ladder (Ages 5–13):**
+  - **Explorer (5–7):** Home-row letter-sounds, CVC short-vowel words, and digraphs (`sh`, `ch`, `th`, `ck`) with color-coded sound chunks, glowing finger guides, and zero timer pressure.
+  - **Adventurer (8–10):** Consonant blends, vowel teams (`ai/ea/oa/oo/ee`), and morphology (prefixes & suffixes like `un-`, `re-`, `pre-`, `-ful`, `-est`).
+  - **Hero (11–13):** Greek & Latin roots (`tele`, `geo`, `bio`, `lumin`, `chron`, `struct`), Tier 2 academic vocabulary sentences, capitalization, punctuation, and WPM fluency.
+- **Multisensory Orthographic Mapping:** Pairs browser Web Speech API read-aloud audio (`🗣️ Voice` + `🔊 Hear` button) with color-coded phoneme/morpheme chunks and meaning cues.
+- **Active Retrieval ("Recall Boss" Crits):** Boss waves challenge kids to spell from sound & root clues for bonus Gems, with an instant zero-penalty **👀 Peek** button and automatic gentle reveal if they get stuck.
+- **Spaced Repetition (Leitner Tricky-Word Queue):** Missed words quietly re-appear in future rounds as **🧠 Brain Review** waves and celebrate with a **Brain Boost** once mastered.
+- **Healthy Kid Motivation:** Kids earn Gems (`💎`) from accuracy, mastery, and **Daily 5-Minute Brain Quests**, then unlock **Hero Gear & Floating Sidekick Pets** (Diamond Helm, Winner Crown, Rainbow Jetpack, Phonics Owl, Mini Dragon) rendered live on their Canvas hero across all 4 worlds!
+- **Inclusive Reading & Focus Support:** Built-in **Lexend Dyslexia-Friendly Reading Mode**, **No-Timer Zen Mode**, and 1-click **Quiet Classroom** mute preset.
 
-- **Explorer (Ages 5–7):** Single letters (starting with home row) and 3-letter phonics words, no time pressure, 5 hearts, gentle feedback, and the color-coded finger keyboard guide ON by default.
-- **Adventurer (Ages 8–10):** Full world-themed vocabulary words, combo multipliers (`2x` / `3x`), 4 hearts, and 2-wave boss encounters.
-- **Hero (Ages 11–13):** Full action sentences with Shift/capitalization and punctuation, live WPM & accuracy tracking, 3 hearts, and epic boss battles.
+## Parent & Teacher Hub (100% Privacy-Safe / Zero PII)
 
-## Play Locally on This Device
-
-Simply double-click **`index.html`** in your file explorer to open it in Chrome, Edge, Firefox, or Safari — no installation or internet connection needed!
-
-## Host on GitHub Pages
-
-1. Create a new public repository on GitHub (for example, `keyquest-arcade`).
-2. In this folder, run:
-   ```powershell
-   git init
-   git add .
-   git commit -m "Initial KeyQuest Arcade typing game"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
-   ```
-3. On GitHub, open **Settings → Pages**.
-4. Under **Build and deployment**, set **Source** to **Deploy from a branch**, select **`main`** and **`/ (root)`**, then click **Save**.
-5. In about a minute, your game will be live at `https://<your-username>.github.io/<your-repo>/`!
+- **Multi-Kid Local Profiles:** Switch between siblings or profiles on one device.
+- **QWERTY Key Accuracy Heatmap & Reading Skill Bars:** Instantly see which fingers and phonics/morphology patterns need practice.
+- **Shareable Custom Spelling/Vocab Mission Links (`?mission=...`):** Paste your own weekly spelling list (or load a 1-click Science of Reading preset) and share a single URL in Google Classroom, Canvas, or email — zero accounts or servers required.
+- **Printable Progress Slip & Copyable Summary:** Celebrate growth at home or turn in quick reading/typing check-ins.

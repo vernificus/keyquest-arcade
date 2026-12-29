@@ -1,5 +1,6 @@
 /* ==========================================================================
-   KeyQuest Arcade — Pure Web Audio Chiptune Synthesizer (Offline Ready)
+   KeyQuest Arcade — Web Audio Chiptune Synth + Web Speech Read-Aloud Engine
+   100% offline-capable (no external MP3s), classroom-safe mute controls
    ========================================================================== */
 window.KeyQuest = window.KeyQuest || {};
 
@@ -7,11 +8,11 @@ window.KeyQuest = window.KeyQuest || {};
   let ctx = null;
   let sfxEnabled = true;
   let musicEnabled = true;
+  let voiceEnabled = true;
   let musicTimer = null;
   let musicStep = 0;
   let currentWorld = 'voxel';
 
-  // Simple catchy 8-bit pentatonic/arcade note frequencies per world
   const WORLD_MELODIES = {
     voxel: [261.63, 329.63, 392.0, 523.25, 392.0, 329.63, 293.66, 392.0, 329.63, 261.63, 220.0, 261.63, 329.63, 392.0, 440.0, 392.0],
     hop:   [329.63, 329.63, 0, 329.63, 0, 261.63, 329.63, 0, 392.0, 0, 0, 0, 196.0, 0, 261.63, 329.63],
@@ -65,32 +66,34 @@ window.KeyQuest = window.KeyQuest || {};
 
   function playMistype() {
     if (!sfxEnabled) return;
-    // Soft, kid-friendly low wood-block bonk
     playTone(170, 0.11, 'sine', 0.12, 0, 120);
   }
 
   function playWordComplete(worldId) {
     if (!sfxEnabled) return;
     if (worldId === 'voxel') {
-      // Block break pop + diamond chime
       playTone(150, 0.07, 'square', 0.09, 0, 90);
       playTone(587.33, 0.1, 'triangle', 0.11, 0.05);
       playTone(880.0, 0.16, 'triangle', 0.11, 0.12);
     } else if (worldId === 'hop') {
-      // Classic bright 2-tone coin ding
       playTone(987.77, 0.08, 'square', 0.08, 0);
       playTone(1318.51, 0.22, 'square', 0.08, 0.075);
     } else if (worldId === 'quest') {
-      // Heroic rupee sparkle arpeggio
       playTone(523.25, 0.08, 'triangle', 0.1, 0);
       playTone(659.25, 0.08, 'triangle', 0.1, 0.06);
       playTone(783.99, 0.08, 'triangle', 0.1, 0.12);
       playTone(1046.5, 0.2, 'triangle', 0.11, 0.18);
     } else {
-      // Blox Obby neon checkpoint ping
       playTone(523.25, 0.09, 'sine', 0.11, 0, 783.99);
       playTone(1046.5, 0.18, 'triangle', 0.1, 0.08);
     }
+  }
+
+  function playBrainBoost() {
+    if (!sfxEnabled) return;
+    [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((n, i) => {
+      playTone(n, 0.11, 'triangle', 0.1, i * 0.055);
+    });
   }
 
   function playBossHit() {
@@ -138,9 +141,9 @@ window.KeyQuest = window.KeyQuest || {};
       const melody = WORLD_MELODIES[currentWorld] || WORLD_MELODIES.voxel;
       const freq = melody[musicStep % melody.length];
       if (freq > 0) {
-        playTone(freq, 0.16, 'triangle', 0.032, 0);
+        playTone(freq, 0.16, 'triangle', 0.028, 0);
         if (musicStep % 4 === 0) {
-          playTone(freq * 0.5, 0.22, 'sine', 0.03, 0);
+          playTone(freq * 0.5, 0.22, 'sine', 0.026, 0);
         }
       }
       musicStep++;
@@ -154,8 +157,42 @@ window.KeyQuest = window.KeyQuest || {};
     }
   }
 
+  /* ========================================================================
+     Multisensory Web Speech API Read-Aloud (Orthographic Mapping!)
+     ======================================================================== */
+  function speak(text, forceSpeak) {
+    if ((!voiceEnabled && !forceSpeak) || !text) return;
+    if (typeof window.speechSynthesis === 'undefined' || typeof window.SpeechSynthesisUtterance === 'undefined') {
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const utter = new window.SpeechSynthesisUtterance(String(text));
+      utter.lang = 'en-US';
+      utter.rate = 0.92; // Clear, kid-friendly articulation speed
+      utter.pitch = 1.05;
+      utter.volume = 0.95;
+      window.speechSynthesis.speak(utter);
+    } catch (_err) {
+      // Gracefully ignore speech errors in restricted environments
+    }
+  }
+
+  function stopSpeaking() {
+    try {
+      if (typeof window.speechSynthesis !== 'undefined') {
+        window.speechSynthesis.cancel();
+      }
+    } catch (_err) {}
+  }
+
   function setSfxEnabled(val) {
     sfxEnabled = Boolean(val);
+  }
+
+  function setVoiceEnabled(val) {
+    voiceEnabled = Boolean(val);
+    if (!voiceEnabled) stopSpeaking();
   }
 
   function setMusicEnabled(val, isPlaying) {
@@ -172,13 +209,17 @@ window.KeyQuest = window.KeyQuest || {};
     playKeyHit,
     playMistype,
     playWordComplete,
+    playBrainBoost,
     playBossHit,
     playHeartLost,
     playVictory,
     playGameOver,
     startMusic,
     stopMusic,
+    speak,
+    stopSpeaking,
     setSfxEnabled,
+    setVoiceEnabled,
     setMusicEnabled
   };
 })(window.KeyQuest);

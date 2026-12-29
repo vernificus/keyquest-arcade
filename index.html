@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="KeyQuest Arcade — A fun, kid-friendly typing adventure game for ages 5 to 13 featuring four retro-inspired game worlds.">
-  <title>KeyQuest Arcade | Kids Typing Adventure</title>
+  <meta name="description" content="KeyQuest Arcade — Brain-science-backed typing & reading adventure game for ages 5 to 13 featuring four retro-inspired game worlds, Science of Reading progression, and zero-login classroom tools.">
+  <title>KeyQuest Arcade | Brain-Science Typing &amp; Reading Adventure</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@600;700;800&family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-world="voxel">
@@ -21,27 +21,40 @@
         <span class="brand-icon" aria-hidden="true">⌨️</span>
         <span class="brand-text">
           <span class="brand-title">KeyQuest Arcade</span>
-          <span class="brand-sub">Typing Adventures for Ages 5–13</span>
+          <span class="brand-sub">Brain-Science Typing &amp; Reading (Ages 5–13)</span>
         </span>
       </button>
 
       <nav class="header-actions" aria-label="Game controls">
+        <button type="button" id="btn-gear-shop" class="icon-pill">
+          <span aria-hidden="true">🎒</span>
+          <span>Gear</span>
+          <span id="header-gem-count" class="pill-badge gem-badge">25 💎</span>
+        </button>
         <button type="button" id="btn-trophies" class="icon-pill">
           <span aria-hidden="true">🏆</span>
-          <span>Trophies</span>
+          <span class="hide-sm">Trophies</span>
           <span id="header-star-count" class="pill-badge">0 ★</span>
         </button>
-        <button type="button" id="btn-how-to-play" class="icon-pill">
-          <span aria-hidden="true">❓</span>
-          <span>How to Play</span>
+        <button type="button" id="btn-parent-hub" class="icon-pill pill-educator">
+          <span aria-hidden="true">🧠</span>
+          <span>Parents &amp; Teachers</span>
+        </button>
+        <button type="button" id="btn-voice-toggle" class="icon-pill" aria-pressed="true" aria-label="Read-aloud voice on">
+          <span aria-hidden="true" class="voice-icon">🗣️</span>
+          <span class="hide-md">Voice</span>
         </button>
         <button type="button" id="btn-sfx-toggle" class="icon-pill" aria-pressed="true" aria-label="Sound effects on">
           <span aria-hidden="true" class="sfx-icon">🔊</span>
-          <span class="hide-sm">SFX</span>
+          <span class="hide-md">SFX</span>
         </button>
         <button type="button" id="btn-music-toggle" class="icon-pill" aria-pressed="true" aria-label="Background music on">
           <span aria-hidden="true" class="music-icon">🎵</span>
-          <span class="hide-sm">Music</span>
+          <span class="hide-md">Music</span>
+        </button>
+        <button type="button" id="btn-quiet-classroom" class="icon-pill" aria-pressed="false" aria-label="Quiet classroom mute mode">
+          <span aria-hidden="true">🤫</span>
+          <span class="hide-md">Quiet</span>
         </button>
       </nav>
     </div>
@@ -50,15 +63,43 @@
   <main id="main-content" class="app-main">
     <!-- ==================== LOBBY VIEW ==================== -->
     <section id="view-lobby" class="lobby-view" aria-labelledby="lobby-heading">
+      <!-- Custom Teacher / Parent URL Mission Banner -->
+      <div id="custom-mission-banner" class="custom-mission-banner" hidden>
+        <div class="mission-banner-text">
+          <strong id="custom-mission-title">🎯 Custom Spelling Quest Loaded!</strong>
+          <span id="custom-mission-meta">10 words ready — pick any world below to start!</span>
+        </div>
+        <button type="button" id="btn-clear-mission" class="ghost-btn">✕ Exit Custom Mission</button>
+      </div>
+
       <div class="lobby-hero">
         <div class="hero-copy">
-          <h1 id="lobby-heading" tabindex="-1">Choose Your Typing Adventure!</h1>
-          <p class="hero-subtitle">Pick your skill level and jump into one of four blocky, retro-inspired worlds to level up your typing powers.</p>
+          <h1 id="lobby-heading" tabindex="-1">Play, Read &amp; Master Typing!</h1>
+          <p class="hero-subtitle">Built with Science of Reading phonics, morphology, read-aloud voice cues, and spaced repetition — wrapped in four retro-inspired worlds.</p>
+          <div class="support-quick-bar" aria-label="Reading and focus support toggles">
+            <button type="button" id="btn-dyslexia-toggle" class="support-chip" aria-pressed="false">
+              <span aria-hidden="true">📖</span>
+              <span>Lexend Reading Mode</span>
+            </button>
+            <button type="button" id="btn-zen-toggle" class="support-chip" aria-pressed="false">
+              <span aria-hidden="true">🧘</span>
+              <span>No-Timer Zen Mode</span>
+            </button>
+            <button type="button" id="btn-how-to-play" class="support-chip">
+              <span aria-hidden="true">❓</span>
+              <span>How to Play</span>
+            </button>
+          </div>
         </div>
 
         <div class="player-card">
-          <label for="player-name-input" class="player-label">Player Name</label>
-          <div class="player-input-row">
+          <div class="player-header-row">
+            <label for="profile-select" class="player-label">Active Player Profile</label>
+            <button type="button" id="btn-quick-profiles" class="tiny-link-btn">+ Manage Kids</button>
+          </div>
+          <select id="profile-select" class="profile-select" aria-label="Switch kid profile"></select>
+          <div class="player-name-row">
+            <label for="player-name-input" class="visually-hidden">Edit active player name</label>
             <input
               id="player-name-input"
               type="text"
@@ -68,15 +109,24 @@
               aria-describedby="player-stats-mini"
             >
           </div>
-          <p id="player-stats-mini" class="player-stats-mini">0 words typed • Best: 0 WPM</p>
+          <p id="player-stats-mini" class="player-stats-mini">0 words • Best: 0 WPM • 0 Tricky Mastered</p>
         </div>
       </div>
 
-      <!-- Step 1: Age & Skill Tier -->
+      <!-- Daily 5-Minute Brain Quests -->
+      <div class="daily-quests-panel" aria-labelledby="daily-quests-heading">
+        <div class="daily-header">
+          <h2 id="daily-quests-heading">⚡ Today's 5-Minute Brain Quests</h2>
+          <span class="daily-sub">Short daily practice builds lasting reading &amp; finger memory!</span>
+        </div>
+        <div id="daily-quests-grid" class="daily-quests-grid"></div>
+      </div>
+
+      <!-- Step 1: Science of Reading Skill Tier -->
       <div class="lobby-section">
         <div class="section-header">
           <span class="step-chip" aria-hidden="true">1</span>
-          <h2>Pick Your Skill Level</h2>
+          <h2>Pick Your Reading &amp; Typing Level</h2>
         </div>
 
         <div class="tier-grid" role="radiogroup" aria-label="Skill tier">
@@ -86,8 +136,9 @@
               <span class="tier-age">Ages 5–7</span>
             </div>
             <h3>Explorer</h3>
-            <p>Single letters &amp; short phonics words. No time stress, 5 hearts, and glowing finger guide!</p>
+            <p>Letter-sounds, short-vowel CVC words &amp; digraphs (sh/ch/th/ck) with sound chunks, voice cues, and no timer.</p>
             <ul class="tier-tags">
+              <li>Phonics &amp; Digraphs</li>
               <li>Finger Guide ON</li>
               <li>Gentle Pace</li>
             </ul>
@@ -99,10 +150,11 @@
               <span class="tier-age">Ages 8–10</span>
             </div>
             <h3>Adventurer</h3>
-            <p>Full themed words, combo streaks, and fun waves. Build speed &amp; accuracy across every world!</p>
+            <p>Blends, vowel teams &amp; prefixes/suffixes (un-, re-, -ful, -est) with color-coded morphemes &amp; Recall Bosses.</p>
             <ul class="tier-tags">
-              <li>Themed Words</li>
-              <li>Combo Multipliers</li>
+              <li>Morphology Chunks</li>
+              <li>Spaced Review</li>
+              <li>Recall Boss</li>
             </ul>
           </button>
 
@@ -112,10 +164,11 @@
               <span class="tier-age">Ages 11–13</span>
             </div>
             <h3>Hero</h3>
-            <p>Action sentences, capitals, punctuation, boss battles, and live WPM speed challenges!</p>
+            <p>Greek &amp; Latin roots (tele, geo, bio, lumin), academic vocab sentences, Shift/punctuation &amp; Root Recall Bosses!</p>
             <ul class="tier-tags">
+              <li>Greek/Latin Roots</li>
               <li>Sentences &amp; Shift</li>
-              <li>Boss Battles</li>
+              <li>WPM Fluency</li>
             </ul>
           </button>
         </div>
@@ -138,7 +191,7 @@
               </div>
               <div class="world-card-body">
                 <h3>Voxel Mine</h3>
-                <p>Swing your pickaxe to mine diamonds, build your fort, and knock back blocky critters!</p>
+                <p>Swing your pickaxe to mine diamonds, craft tools, and knock back the Obsidian Golem!</p>
                 <div class="world-meta">
                   <span data-world-best="voxel">Best: 0</span>
                   <span class="play-hint">Play →</span>
@@ -156,7 +209,7 @@
               </div>
               <div class="world-card-body">
                 <h3>Super Hop</h3>
-                <p>Dash over green hills, bonk mystery coin blocks, stomp shroom foes, and leap to the flag!</p>
+                <p>Dash over green hills, bonk mystery coin blocks, and leap past the Spiky Shell King!</p>
                 <div class="world-meta">
                   <span data-world-best="hop">Best: 0</span>
                   <span class="play-hint">Play →</span>
@@ -174,7 +227,7 @@
               </div>
               <div class="world-card-body">
                 <h3>Pixel Quest</h3>
-                <p>Charge your hero blade, gather sparkling gems, and defeat the dungeon dragon boss!</p>
+                <p>Charge your hero blade, gather sparkling gems, and vanquish the Ember Dragon!</p>
                 <div class="world-meta">
                   <span data-world-best="quest">Best: 0</span>
                   <span class="play-hint">Play →</span>
@@ -192,7 +245,7 @@
               </div>
               <div class="world-card-body">
                 <h3>Blox Obby</h3>
-                <p>Parkour across neon sky platforms, light up checkpoints, and race for the Winner's Crown!</p>
+                <p>Parkour across neon sky platforms, light up checkpoints, and claim the Winner's Crown!</p>
                 <div class="world-meta">
                   <span data-world-best="obby">Best: 0</span>
                   <span class="play-hint">Play →</span>
@@ -208,7 +261,7 @@
           <span aria-hidden="true">🚀</span>
           <span id="start-game-label">Start Voxel Mine (Explorer)</span>
         </button>
-        <p class="cta-tip">Tip: You can also press <kbd>Enter</kbd> to jump right in, or click any world card twice!</p>
+        <p class="cta-tip">Zero logins • 100% privacy-safe on this device • Press <kbd>Enter</kbd> to jump right in!</p>
       </div>
     </section>
 
@@ -258,7 +311,7 @@
 
       <!-- Animated Game Canvas Arena -->
       <div class="arena-shell">
-        <canvas id="game-canvas" width="960" height="320" role="img" aria-label="Animated typing adventure arena"></canvas>
+        <canvas id="game-canvas" width="960" height="300" role="img" aria-label="Animated typing adventure arena"></canvas>
         <div id="boss-banner" class="boss-banner" hidden>
           <span aria-hidden="true">🔥</span>
           <span id="boss-banner-text">BOSS BATTLE!</span>
@@ -267,12 +320,27 @@
         <div id="combo-toast" class="combo-toast" aria-hidden="true"></div>
       </div>
 
-      <!-- Typing Prompt Panel -->
+      <!-- Typing & Reading Prompt Panel -->
       <div class="prompt-panel" id="prompt-panel">
         <div class="prompt-meta-row">
-          <span id="prompt-cue" class="prompt-cue">⛏️ Type to swing your pickaxe!</span>
-          <span id="finger-hint" class="finger-hint">Next key: <strong id="finger-hint-key">F</strong> — <span id="finger-hint-finger">Left Index Finger</span></span>
+          <div class="prompt-meta-left">
+            <span id="prompt-skill-tag" class="skill-tag">Phonics</span>
+            <span id="prompt-cue" class="prompt-cue">⛏️ Type to swing your pickaxe!</span>
+          </div>
+          <div class="prompt-meta-right">
+            <button type="button" id="btn-hear-word" class="mini-action-btn" aria-label="Hear word read aloud">
+              <span aria-hidden="true">🔊</span>
+              <span>Hear</span>
+            </button>
+            <button type="button" id="btn-peek-word" class="mini-action-btn btn-peek" hidden aria-label="Peek at hidden letters">
+              <span aria-hidden="true">👀</span>
+              <span>Peek</span>
+            </button>
+            <span id="finger-hint" class="finger-hint">Next: <strong id="finger-hint-key">F</strong> (<span id="finger-hint-finger">Left Index</span>)</span>
+          </div>
         </div>
+
+        <div id="recall-clue-box" class="recall-clue-box" hidden></div>
 
         <div id="word-display" class="word-display" aria-label="Text to type"></div>
 
@@ -300,16 +368,20 @@
   </main>
 
   <footer class="site-footer">
-    <p>KeyQuest Arcade • Works 100% offline or on GitHub Pages • Progress saves safely on this device</p>
+    <p>KeyQuest Arcade • Science of Reading + Touch Typing • 100% Privacy-Safe (Zero Logins, Zero Tracking) • Offline &amp; GitHub Pages Ready</p>
   </footer>
+
+  <!-- ==================== PRINTABLE PROGRESS SLIP (Print-Only) ==================== -->
+  <section id="printable-report" class="printable-report" aria-hidden="true"></section>
 
   <!-- ==================== MODAL: PAUSE ==================== -->
   <dialog id="dialog-pause" class="arcade-dialog" closedby="any" aria-labelledby="pause-title">
     <div class="dialog-content">
       <h1 id="pause-title">Game Paused</h1>
-      <p class="dialog-sub">Take a breather! Your adventure is right where you left it.</p>
+      <p class="dialog-sub">Take a breather! You can also toggle reading support anytime.</p>
       <div class="dialog-actions-stack">
         <button type="button" id="btn-resume-game" class="primary-cta" autofocus>▶ Resume Adventure</button>
+        <button type="button" id="btn-pause-dyslexia" class="secondary-btn">📖 Toggle Lexend Reading Mode</button>
         <button type="button" id="btn-restart-game" class="secondary-btn">🔄 Restart Stage</button>
         <button type="button" id="btn-quit-lobby" class="ghost-btn">🗺️ Back to World Map</button>
       </div>
@@ -321,7 +393,7 @@
     <div class="dialog-content result-content">
       <div id="result-stars" class="result-stars" aria-label="Stars earned">★★★</div>
       <h1 id="result-title">Stage Complete!</h1>
-      <p id="result-subtitle" class="dialog-sub">Awesome typing, Hero!</p>
+      <p id="result-subtitle" class="dialog-sub">Awesome typing &amp; reading, Hero!</p>
 
       <div class="result-stats-grid">
         <div class="result-stat-box">
@@ -337,8 +409,8 @@
           <strong id="res-acc">100%</strong>
         </div>
         <div class="result-stat-box">
-          <span class="result-stat-label">Best Streak</span>
-          <strong id="res-streak">0</strong>
+          <span class="result-stat-label">Gems Earned</span>
+          <strong id="res-gems">+0 💎</strong>
         </div>
       </div>
 
@@ -347,7 +419,192 @@
       <div class="dialog-actions-row">
         <button type="button" id="btn-play-again" class="primary-cta" autofocus>🔄 Play Again</button>
         <button type="button" id="btn-next-world" class="secondary-btn">🌟 Next World</button>
+        <button type="button" id="btn-result-shop" class="secondary-btn">🎒 Gear Shop</button>
         <button type="button" id="btn-result-lobby" class="ghost-btn">🗺️ World Map</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL: HERO GEAR & PETS SHOP ==================== -->
+  <dialog id="dialog-shop" class="arcade-dialog dialog-wide" closedby="any" aria-labelledby="shop-title">
+    <div class="dialog-content">
+      <div class="dialog-header-row">
+        <div>
+          <h1 id="shop-title">🎒 Hero Gear &amp; Sidekick Pets</h1>
+          <p class="dialog-sub-tight">Earn Gems (💎) from accuracy, mastering Tricky Words &amp; beating Bosses. Gear shows right on your hero!</p>
+        </div>
+        <div class="shop-header-right">
+          <span id="shop-gem-balance" class="pill-badge gem-badge big-gem">25 💎</span>
+          <form method="dialog">
+            <button type="submit" class="close-x-btn" aria-label="Close Gear Shop" autofocus>✕</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="shop-catalog-container" class="shop-catalog-container"></div>
+
+      <div class="dialog-footer-row">
+        <span id="shop-feedback" class="shop-feedback">Equip any unlocked item!</span>
+        <form method="dialog">
+          <button type="submit" class="primary-cta">Back to Adventure</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== MODAL: PARENT & TEACHER HUB ==================== -->
+  <dialog id="dialog-hub" class="arcade-dialog dialog-xl" closedby="any" aria-labelledby="hub-title">
+    <div class="dialog-content">
+      <div class="dialog-header-row">
+        <div>
+          <h1 id="hub-title">🧠 Parent &amp; Teacher Hub</h1>
+          <p class="dialog-sub-tight">Track reading &amp; finger mastery, share custom spelling quests, and explore the brain science.</p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="close-x-btn" aria-label="Close Parent and Teacher Hub" autofocus>✕</button>
+        </form>
+      </div>
+
+      <div class="hub-tabs" role="tablist" aria-label="Parent and Teacher sections">
+        <button type="button" class="hub-tab is-active" role="tab" aria-selected="true" data-hub-tab="insights">📊 Insights &amp; Heatmaps</button>
+        <button type="button" class="hub-tab" role="tab" aria-selected="false" data-hub-tab="mission">🎯 Custom Spelling Link</button>
+        <button type="button" class="hub-tab" role="tab" aria-selected="false" data-hub-tab="science">🔬 Brain Science</button>
+      </div>
+
+      <!-- TAB 1: INSIGHTS & PROFILES -->
+      <div id="hub-panel-insights" class="hub-panel" role="tabpanel">
+        <div class="hub-block">
+          <div class="hub-block-header">
+            <h2>👨‍👩‍👧‍👦 Kid Profiles (Saved Locally on This Device)</h2>
+          </div>
+          <div class="profile-manager-row">
+            <div id="hub-profiles-list" class="hub-profiles-list"></div>
+            <form id="form-add-profile" class="add-profile-form">
+              <label for="new-profile-name" class="visually-hidden">New kid name</label>
+              <input id="new-profile-name" type="text" maxlength="18" placeholder="Add child name..." required>
+              <label for="new-profile-tier" class="visually-hidden">Starting level</label>
+              <select id="new-profile-tier">
+                <option value="explorer">Explorer (5–7)</option>
+                <option value="adventurer">Adventurer (8–10)</option>
+                <option value="hero">Hero (11–13)</option>
+              </select>
+              <button type="submit" class="secondary-btn small-btn">+ Add Kid</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="hub-two-col">
+          <div class="hub-block">
+            <h2>📚 Science of Reading Skill Mastery</h2>
+            <div id="hub-skills-bars" class="skills-bars-list"></div>
+          </div>
+
+          <div class="hub-block">
+            <h2>🧠 Spaced-Repetition Tricky Words</h2>
+            <p class="hub-hint">Words missed 2+ times automatically re-appear in future games until conquered!</p>
+            <div id="hub-tricky-list" class="tricky-chips"></div>
+          </div>
+        </div>
+
+        <div class="hub-block">
+          <div class="hub-block-header">
+            <h2>⌨️ Keyboard Accuracy Heatmap</h2>
+            <span class="heatmap-legend">
+              <span class="hm-dot hm-good"></span> ≥92%
+              <span class="hm-dot hm-mid"></span> 75–91%
+              <span class="hm-dot hm-low"></span> Needs Practice
+            </span>
+          </div>
+          <div id="hub-key-heatmap" class="key-heatmap"></div>
+        </div>
+
+        <div class="hub-block">
+          <div class="hub-block-header">
+            <h2>📝 Recent Sessions &amp; Progress Report</h2>
+            <div class="report-actions">
+              <button type="button" id="btn-copy-report" class="secondary-btn small-btn">📋 Copy Report</button>
+              <button type="button" id="btn-print-report" class="secondary-btn small-btn">🖨️ Print Slip</button>
+            </div>
+          </div>
+          <div id="hub-sessions-list" class="sessions-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CUSTOM SPELLING / VOCAB LINK BUILDER -->
+      <div id="hub-panel-mission" class="hub-panel" role="tabpanel" hidden>
+        <div class="hub-block">
+          <h2>🎯 Create a Shareable Spelling or Vocab Quest</h2>
+          <p class="hub-hint">Paste up to 15 words (optional clue after <code>|</code>). Everything encodes right into the URL — zero accounts, zero servers, works instantly in Google Classroom, Canvas, or home bookmarks!</p>
+
+          <div class="preset-bar">
+            <span class="preset-label">1-Click Science of Reading Presets:</span>
+            <button type="button" class="support-chip" data-preset="cvc_short_vowels">CVC Short Vowels</button>
+            <button type="button" class="support-chip" data-preset="digraphs_pack">Digraphs (sh/ch/th/ck)</button>
+            <button type="button" class="support-chip" data-preset="morphology_pack">Prefixes &amp; Suffixes</button>
+            <button type="button" class="support-chip" data-preset="roots_pack">Greek &amp; Latin Roots</button>
+          </div>
+
+          <div class="mission-form-grid">
+            <div>
+              <label for="mission-title-input" class="field-label">Mission Title</label>
+              <input id="mission-title-input" type="text" maxlength="48" placeholder="e.g., Mrs. Lee's Week 4 Spelling">
+            </div>
+            <div>
+              <label for="mission-tier-select" class="field-label">Recommended Level</label>
+              <select id="mission-tier-select">
+                <option value="explorer">Explorer (Ages 5–7, Untimed)</option>
+                <option value="adventurer" selected>Adventurer (Ages 8–10)</option>
+                <option value="hero">Hero (Ages 11–13, Case Sensitive)</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="mission-words-input" class="field-label">Words &amp; Optional Meaning Clues (one per line: <code>word | clue</code>)</label>
+          <textarea id="mission-words-input" rows="7" placeholder="ship | sh says /sh/&#10;unlock | prefix un- means opposite&#10;teleport | tele (far) + port (carry)"></textarea>
+
+          <div class="mission-btn-row">
+            <button type="button" id="btn-generate-link" class="primary-cta small-cta">🔗 Generate Shareable Link</button>
+            <button type="button" id="btn-launch-custom" class="secondary-btn">▶ Play This List Now</button>
+          </div>
+
+          <div id="generated-link-box" class="generated-link-box" hidden>
+            <label for="generated-link-input" class="field-label">Share this link with students or bookmark it:</label>
+            <div class="copy-link-row">
+              <input id="generated-link-input" type="text" readonly>
+              <button type="button" id="btn-copy-mission-link" class="secondary-btn small-btn">📋 Copy Link</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: BRAIN SCIENCE CORNER -->
+      <div id="hub-panel-science" class="hub-panel" role="tabpanel" hidden>
+        <div class="science-grid">
+          <article class="science-card">
+            <h2>1. Orthographic Mapping (Science of Reading)</h2>
+            <p>Research (Linnea Ehri) shows kids permanently store words in memory by bonding <strong>speech sounds (phonemes)</strong> + <strong>letter patterns (graphemes)</strong> + <strong>meaning</strong>. KeyQuest pairs spoken read-aloud audio with color-coded sound &amp; morpheme chunks (<code>sh·i·p</code>, <code>un·lock</code>, <code>tele·port</code>) and context clues.</p>
+          </article>
+          <article class="science-card">
+            <h2>2. Active Retrieval ("Recall Boss" Crits)</h2>
+            <p>Simply copying letters builds finger speed, but <em>recalling</em> spelling from sound and meaning dramatically strengthens neural pathways (the Testing Effect). Boss waves include low-stress Recall Crits with a zero-penalty Peek button.</p>
+          </article>
+          <article class="science-card">
+            <h2>3. Spaced Repetition (Leitner Queue)</h2>
+            <p>When a child struggles with a word or letter, KeyQuest quietly schedules it into future rounds right before forgetting happens — then celebrates with a <strong>Brain Boost</strong> when mastered.</p>
+          </article>
+          <article class="science-card">
+            <h2>4. Multisensory Dual Coding &amp; Motor Memory</h2>
+            <p>Combining visual color-coded finger zones, auditory pronunciation, and physical finger-motor movement activates three reinforcing brain networks simultaneously, helping both touch-typing automaticity and dyslexic/emerging readers.</p>
+          </article>
+          <article class="science-card">
+            <h2>5. Low-Threat Motivation &amp; Healthy Dosage</h2>
+            <p>Harsh timers and red X's trigger anxiety that blocks working memory. Explorer mode is untimed, Zen Mode works on every tier, and <strong>Daily 5-Minute Brain Quests</strong> reward accuracy and short, sustainable daily habits.</p>
+          </article>
+          <article class="science-card">
+            <h2>6. 100% Privacy-Safe (Zero PII / School Friendly)</h2>
+            <p>No accounts, no ads, no analytics trackers, and zero student data ever leaves the browser. Ideal for home devices and district Chromebooks (COPPA/FERPA friendly by design).</p>
+          </article>
+        </div>
       </div>
     </div>
   </dialog>
@@ -371,7 +628,7 @@
       <div id="trophy-badges-grid" class="trophy-badges-grid"></div>
 
       <div class="dialog-footer-row">
-        <button type="button" id="btn-reset-progress" class="danger-link-btn">Reset Saved Progress</button>
+        <button type="button" id="btn-reset-progress" class="danger-link-btn">Reset Active Profile</button>
         <form method="dialog">
           <button type="submit" class="secondary-btn">Done</button>
         </form>
@@ -392,26 +649,26 @@
       <div class="help-grid">
         <div class="help-card">
           <h2>1. Rest on Home Row</h2>
-          <p>Place your left fingers on <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> and your right fingers on <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>;</kbd>. Feel the tiny bumps on <kbd>F</kbd> and <kbd>J</kbd>!</p>
+          <p>Place left fingers on <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> and right fingers on <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd> <kbd>;</kbd>. Feel the little bumps on <kbd>F</kbd> and <kbd>J</kbd>!</p>
         </div>
         <div class="help-card">
-          <h2>2. Follow the Colors</h2>
-          <p>The glowing key shows what to press next, and its color tells you which finger to use. In Explorer mode, wrong keys never take away hearts!</p>
+          <h2>2. Listen, Chunk &amp; Type</h2>
+          <p>Notice the colored underlines under sound &amp; root chunks like <code>sh·i·p</code> or <code>un·lock</code>. Tap <strong>🔊 Hear</strong> anytime to hear the word read aloud!</p>
         </div>
         <div class="help-card">
-          <h2>3. Build Streaks &amp; Beat Bosses</h2>
-          <p>Every correct letter powers up your hero! Complete words to mine ores, bonk coin blocks, slash dungeon foes, or leap across obby pads.</p>
+          <h2>3. Beat Recall Bosses</h2>
+          <p>On Boss Recall waves, listen and spell from memory for bonus Gems — or tap <strong>👀 Peek</strong> anytime with zero penalty!</p>
         </div>
         <div class="help-card">
-          <h2>4. Shortcuts</h2>
-          <p>Press <kbd>Esc</kbd> anytime during a game to pause. Use the <strong>Keys</strong> button in the top bar to show or hide the visual keyboard.</p>
+          <h2>4. Unlock Hero Gear &amp; Pets</h2>
+          <p>Spend Gems earned from accuracy and Daily Brain Quests in the <strong>🎒 Gear Shop</strong> to equip armor, capes, and floating pets right onto your game hero!</p>
         </div>
       </div>
 
       <div class="dialog-footer-row">
         <span></span>
         <form method="dialog">
-          <button type="submit" class="primary-cta">Got It, Let's Type!</button>
+          <button type="submit" class="primary-cta">Got It, Let's Play!</button>
         </form>
       </div>
     </div>
